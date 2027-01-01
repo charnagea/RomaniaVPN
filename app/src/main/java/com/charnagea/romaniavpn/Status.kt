@@ -40,7 +40,7 @@ fun describe(status: Status): Pair<String, String> = when (status) {
         null -> if (status.seen == null) "Connected" to "Your traffic goes through the server, but the IP check didn't answer."
         else "Connected" to "Websites see ${status.seen.ip}. Its country isn't known."
         else -> "Connected, but not in Romania" to
-            "Websites see ${status.seen.ip}, which shows as ${countryName(country)}. Change to a different RO server."
+            "Websites see ${status.seen.ip} (${countryName(country)}). Change to a different RO server."
     }
 }
 

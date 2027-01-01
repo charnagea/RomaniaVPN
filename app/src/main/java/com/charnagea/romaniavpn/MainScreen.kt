@@ -181,7 +181,7 @@ private fun Control(
     TextButton(onClick = onOpenVpnSettings) { Text("Keep it always on", color = Soft, fontSize = 15.sp) }
 }
 
-/** One big button. Its ring lights up in three colours only when traffic really leaves through the server. */
+/** One big button. The ring turns while connecting, and goes all yellow when something needs attention. */
 @Composable
 private fun PowerRing(status: Status, onToggle: () -> Unit) {
     val warning = status is Status.NoAnswer || (status is Status.On && status.seen?.country.let { it != null && it != "RO" })

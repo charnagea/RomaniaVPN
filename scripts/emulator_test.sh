@@ -10,7 +10,9 @@ server_pub=$(echo "$server_key" | wg pubkey); client_pub=$(echo "$client_key" | 
 other_pub=$(wg genkey | wg pubkey)
 
 sudo ip link add wgtest type wireguard
-sudo wg set wgtest listen-port 51820 private-key <(echo "$server_key") peer "$client_pub" allowed-ips 10.2.0.2/32
+key_file=$(mktemp); echo "$server_key" > "$key_file"
+sudo wg set wgtest listen-port 51820 private-key "$key_file" peer "$client_pub" allowed-ips 10.2.0.2/32 || exit 1
+rm "$key_file"
 sudo ip addr add 10.2.0.1/24 dev wgtest
 sudo ip link set wgtest mtu 1380 up
 sudo sysctl -qw net.ipv4.ip_forward=1
@@ -37,6 +39,7 @@ adb pull /sdcard/Android/data/$APP/files/screens results/ || true
 
 echo "--- traffic through the test server"
 sudo wg show wgtest transfer | awk '{print "received", $2, "sent", $3}'
+keep_log() { adb logcat -d | grep -E "RomaniaVPN|WireGuard|TunnelTest|AndroidRuntime|FATAL" > "results/logcat-$1.txt"; }
 
 echo "--- quick settings button, in the real app"
 adb shell am force-stop $APP
@@ -55,15 +58,18 @@ adb exec-out screencap -p > results/tile-off-again.png
 adb shell cmd statusbar collapse
 if adb shell ip addr show tun0 2>/dev/null | grep -q 10.2.0.2; then echo "TILE DID NOT DISCONNECT"; fail=1; fi
 
+keep_log tests
+
 echo "--- Android's always-on setting starts it after the app is killed"
 adb shell settings put secure always_on_vpn_app $APP
 adb shell am force-stop $APP
 adb reboot; adb wait-for-device
 for i in $(seq 60); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 3; done
 sleep 30
-adb shell ip addr show tun0 2>/dev/null | grep 10.2.0.2 && echo "always-on works" || echo "ALWAYS-ON NOT UP (info only)"
+adb shell ip addr show tun0 2>/dev/null | grep 10.2.0.2 && echo "always-on works" || { echo "ALWAYS-ON NOT UP"; fail=1; }
+adb shell am start -n $APP/.MainActivity; sleep 5
+adb exec-out screencap -p > results/after-restart.png
 
-adb logcat -d > results/logcat-full.txt
-grep -E "RomaniaVPN|WireGuard|TunnelTest|AndroidRuntime" results/logcat-full.txt > results/logcat.txt; rm results/logcat-full.txt
+keep_log restart
 echo "fail=$fail"
 exit $fail
