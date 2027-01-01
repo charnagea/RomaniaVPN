@@ -1,0 +1,9 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+*.apk
+results/
+# A server file holds a private key. Never commit one.
+*.conf
