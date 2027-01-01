@@ -10,9 +10,10 @@ server_pub=$(echo "$server_key" | wg pubkey); client_pub=$(echo "$client_key" | 
 other_pub=$(wg genkey | wg pubkey)
 
 sudo ip link add wgtest type wireguard
-key_file=$(mktemp); echo "$server_key" > "$key_file"
+# Ubuntu only lets wg read files in this folder.
+key_file=/etc/wireguard/test.key; echo "$server_key" | sudo tee "$key_file" > /dev/null
 sudo wg set wgtest listen-port 51820 private-key "$key_file" peer "$client_pub" allowed-ips 10.2.0.2/32 || exit 1
-rm "$key_file"
+sudo rm "$key_file"
 sudo ip addr add 10.2.0.1/24 dev wgtest
 sudo ip link set wgtest mtu 1380 up
 sudo sysctl -qw net.ipv4.ip_forward=1
