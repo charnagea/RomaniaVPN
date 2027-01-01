@@ -1,0 +1,34 @@
+01-01 10:30:33.680     0     0 I wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+01-01 10:30:41.284   346   346 D AndroidRuntime: >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+01-01 10:30:41.292   346   346 I AndroidRuntime: Using default boot image
+01-01 10:30:41.297   346   346 I AndroidRuntime: Leaving lock profiling enabled
+01-01 10:30:47.410   803   803 I AndroidRuntime: VM exiting with result code 0, cleanup skipped.
+01-01 10:31:00.273  1476  1476 D WireGuard/GoBackend: Service started by Always-on VPN feature
+01-01 10:31:00.689  1476  1589 I WireGuard/GoBackend: Bringing tunnel Romania UP
+01-01 10:31:01.411  1476  1589 D WireGuard/GoBackend: Go backend f333402
+01-01 10:31:01.412  1476  1589 D WireGuard/GoBackend/Romania: Attaching to interface tun0
+01-01 10:31:01.454  1476  1589 D WireGuard/GoBackend/Romania: UAPI: Updating private key
+01-01 10:31:01.454  1476  1589 D WireGuard/GoBackend/Romania: UAPI: Removing all peers
+01-01 10:31:01.455  1476  1589 D WireGuard/GoBackend/Romania: peer(4BfR…XrGM) - UAPI: Created
+01-01 10:31:01.455  1476  1589 D WireGuard/GoBackend/Romania: peer(4BfR…XrGM) - UAPI: Adding allowedip
+01-01 10:31:01.455  1476  1589 D WireGuard/GoBackend/Romania: peer(4BfR…XrGM) - UAPI: Adding allowedip
+01-01 10:31:01.455  1476  1589 D WireGuard/GoBackend/Romania: peer(4BfR…XrGM) - UAPI: Updating endpoint
+01-01 10:31:01.455  1476  1589 E WireGuard/GoBackend/Romania: UAPIOpen: mkdir /data/data/com.wireguard.android: permission denied
+01-01 10:31:01.461  1476  1633 D WireGuard/GoBackend/Romania: Routine: event worker - started
+01-01 10:31:01.461  1476  1633 D WireGuard/GoBackend/Romania: Routine: encryption worker 1 - started
+01-01 10:31:01.461  1476  1633 D WireGuard/GoBackend/Romania: Routine: decryption worker 1 - started
+01-01 10:31:01.461  1476  1633 D WireGuard/GoBackend/Romania: Routine: handshake worker 1 - started
+01-01 10:31:01.461  1476  1633 D WireGuard/GoBackend/Romania: Routine: encryption worker 2 - started
+01-01 10:31:01.461  1476  1633 D WireGuard/GoBackend/Romania: Routine: decryption worker 2 - started
+01-01 10:31:01.461  1476  1633 D WireGuard/GoBackend/Romania: Routine: handshake worker 2 - started
+01-01 10:31:01.461  1476  1633 D WireGuard/GoBackend/Romania: Routine: TUN reader - started
+01-01 10:31:01.573  1476  1589 D WireGuard/GoBackend/Romania: UDP bind has been updated
+01-01 10:31:01.573  1476  1589 D WireGuard/GoBackend/Romania: peer(4BfR…XrGM) - Starting
+01-01 10:31:01.573  1476  1589 D WireGuard/GoBackend/Romania: Interface state was Down, requested Up, now Up
+01-01 10:31:01.573  1476  1589 D WireGuard/GoBackend/Romania: Device started
+01-01 10:31:01.593  1476  1635 D WireGuard/GoBackend/Romania: peer(4BfR…XrGM) - Routine: sequential receiver - started
+01-01 10:31:01.767  1476  1635 D WireGuard/GoBackend/Romania: Routine: receive incoming v6 - started
+01-01 10:31:01.777  1476  1635 D WireGuard/GoBackend/Romania: peer(4BfR…XrGM) - Routine: sequential sender - started
+01-01 10:31:01.782  1476  1635 D WireGuard/GoBackend/Romania: Routine: receive incoming v4 - started
+01-01 10:31:01.783  1476  1635 D WireGuard/GoBackend/Romania: peer(4BfR…XrGM) - Sending handshake initiation
+01-01 10:31:01.784  1476  1635 D WireGuard/GoBackend/Romania: peer(4BfR…XrGM) - Received handshake response

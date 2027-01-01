@@ -1,0 +1,25 @@
+Performing Streamed Install
+Success
+Performing Streamed Install
+Success
+ACTIVATE_VPN: allow
+
+com.charnagea.romaniavpn.ScreenTest:.
+com.charnagea.romaniavpn.TunnelTest:.....
+
+Time: 50.53
+
+OK (6 tests)
+
+
+/sdcard/Android/data/com.charnagea.romaniavpn/files/screens/: 7 files pulled, 0 skipped. 16.5 MB/s (659223 bytes in 0.038s)
+--- traffic through the test server
+received 558000 sent 37659904
+--- quick settings button, in the real app
+ACTIVATE_VPN: allow; time=+7s738ms ago
+  NetworkAgentInfo{network{108}  handle{467262165005}  ni{VPN CONNECTED extra: VPN:com.charnagea.romaniavpn} created=2027-01-01T10:30:08.048Z Score(Policies : EVER_EVALUATED&IS_UNMETERED&IS_VPN&EVER_VALIDATED&IS_VALIDATED ; KeepConnected : 0)  created 126772 firstValidated 126949 lastValidated 126949  lp{{InterfaceName: tun0 LinkAddresses: [ 10.2.0.2/32 ] DnsAddresses: [ /1.1.1.1 ] Domains:  MTU: 1280 Routes: [ 0.0.0.0/0 -> 0.0.0.0 tun0 mtu 0,::/0 -> :: tun0 mtu 0,10.2.0.2/32 -> 0.0.0.0 tun0 mtu 0 ]}}  nc{[ Transports: WIFI|VPN Capabilities: NOT_METERED&INTERNET&NOT_RESTRICTED&TRUSTED&VALIDATED&NOT_ROAMING&FOREGROUND&NOT_CONGESTED&NOT_SUSPENDED&NOT_VCN_MANAGED&NOT_BANDWIDTH_CONSTRAINED LinkUpBandwidth>=12000Kbps LinkDnBandwidth>=30000Kbps TransportInfo: <VpnTransportInfo{type=1, sessionId=Romania, bypassable=false longLivedTcpConnectionsExpensive=false}> Uids: <{0-99999}> OwnerUid: 10209 AdminUids: [10209] UnderlyingNetworks: [100]]}  factorySerialNumber=2}
+--- Android's always-on setting starts it after the app is killed
+    inet 10.2.0.2/32 scope global tun0
+always-on works
+Starting: Intent { cmp=com.charnagea.romaniavpn/.MainActivity }
+fail=0

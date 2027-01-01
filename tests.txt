@@ -1,0 +1,9 @@
+
+com.charnagea.romaniavpn.ScreenTest:.
+com.charnagea.romaniavpn.TunnelTest:.....
+
+Time: 50.53
+
+OK (6 tests)
+
+
