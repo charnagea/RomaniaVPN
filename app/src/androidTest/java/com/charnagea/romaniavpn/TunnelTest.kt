@@ -1,5 +1,6 @@
 package com.charnagea.romaniavpn
 
+import android.net.VpnService
 import android.util.Base64
 import android.util.Log
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -37,6 +38,16 @@ class TunnelTest {
         true
     } catch (_: Exception) {
         false
+    }
+
+    @Before fun allowed() {
+        val automation = InstrumentationRegistry.getInstrumentation().uiAutomation
+        repeat(10) {
+            if (VpnService.prepare(app) == null) return
+            automation.executeShellCommand("appops set ${app.packageName} ACTIVATE_VPN allow").close()
+            Thread.sleep(1_000)
+        }
+        assertNull("the VPN permission couldn't be granted", VpnService.prepare(app))
     }
 
     @Before @After fun off() {

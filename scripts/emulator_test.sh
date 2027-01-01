@@ -30,7 +30,14 @@ dead=$(conf "$other_pub" | base64 -w0)
 
 adb install -r -g app/build/outputs/apk/debug/app-debug.apk
 adb install -r -g app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
-adb shell appops set $APP ACTIVATE_VPN allow
+# Says yes to Android's VPN question. Right after an install the setting doesn't always stick, so check it.
+allow_vpn() {
+  for i in $(seq 10); do
+    adb shell appops set $APP ACTIVATE_VPN allow; sleep 2
+    adb shell appops get $APP ACTIVATE_VPN | tee /dev/stderr | grep -q 'ACTIVATE_VPN: allow' && return
+  done
+}
+sleep 10; allow_vpn
 adb logcat -c
 
 fail=0
@@ -44,6 +51,7 @@ keep_log() { adb logcat -d | grep -E "RomaniaVPN|WireGuard|TunnelTest|AndroidRun
 
 echo "--- quick settings button, in the real app"
 adb shell am force-stop $APP
+allow_vpn
 adb shell cmd statusbar add-tile $APP/.VpnTile
 adb shell cmd statusbar expand-settings; sleep 4
 adb exec-out screencap -p > results/tile-off.png
