@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- The same three-part ring as the button in the app. -->
+    <path android:strokeColor="#4C82FF" android:strokeWidth="8" android:strokeLineCap="round"
+        android:pathData="M50.52,74.72 A21,21 0 0 1 37.79,40.5" />
+    <path android:strokeColor="#FFCF33" android:strokeWidth="8" android:strokeLineCap="round"
+        android:pathData="M42.56,36.38 A21,21 0 0 1 65.44,36.38" />
+    <path android:strokeColor="#F0485B" android:strokeWidth="8" android:strokeLineCap="round"
+        android:pathData="M70.21,40.5 A21,21 0 0 1 57.48,74.72" />
+</vector>
